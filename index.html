@@ -23,8 +23,8 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/animations.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/surprises.css">
 
-    <!-- Corazón blanco de bienvenida -->
     <style>
         .decorative-heart {
             background: var(--burgundy);
@@ -50,7 +50,8 @@
             <span>ELENA</span>
         </div>
 
-        <button class="sound-button" id="soundToggle" aria-label="Activar o silenciar sonidos">
+        <button class="sound-button" id="soundToggle"
+                aria-label="Activar o silenciar sonidos">
             <i class="bi bi-volume-mute-fill"></i>
         </button>
     </header>
@@ -103,7 +104,6 @@
                 <p class="bottom-note">Hecho con mucho cariño ♥</p>
 
             </div>
-
         </section>
 
 
@@ -146,7 +146,6 @@
                 </button>
 
             </div>
-
         </section>
 
 
@@ -192,43 +191,222 @@
                 </button>
 
             </div>
-
         </section>
 
 
-        <!-- PANTALLA 4: SORPRESAS Y CIERRE -->
+        <!-- PANTALLA 4: SORPRESAS -->
         <section class="story-screen" data-screen="3">
 
-            <div class="content-card surprise-card">
+            <div class="surprises-content">
 
-                <div class="section-icon">
-                    <i class="bi bi-gift"></i>
+                <div class="surprises-heading">
+
+                    <div class="section-icon">
+                        <i class="bi bi-gift"></i>
+                    </div>
+
+                    <p class="eyebrow">HE GUARDADO ALGO PARA TI</p>
+
+                    <h2 class="section-title">
+                        Tres pequeñas cosas,
+                        <em>solo para ti.</em>
+                    </h2>
+
+                    <p class="body-text">
+                        No quería que todo fueran palabras.
+                        Así que he preparado tres pequeñas sorpresas.
+                        Toca cada una y descubre lo que esconde.
+                    </p>
+
                 </div>
 
-                <p class="eyebrow">UNA PEQUEÑA SORPRESA PARA TI</p>
+                <!-- Indicador de descubrimientos -->
+                <div class="surprise-counter">
+                    <span class="surprise-counter-label">SORPRESAS DESCUBIERTAS</span>
 
-                <h2 class="section-title">
-                    Todavía quedan
-                    <em>cosas por descubrir.</em>
-                </h2>
+                    <div class="surprise-counter-track">
+                        <div class="surprise-counter-fill" id="surpriseCounterFill"></div>
+                    </div>
 
-                <p class="body-text">
-                    He preparado algunas pequeñas sorpresas
-                    para que esta historia también tenga
-                    momentos divertidos.
-                </p>
-
-                <div class="surprise-box">
-                    <i class="bi bi-stars"></i>
-                    <span>Lo mejor está en todos esos momentos que nos quedan por vivir...</span>
-                    <i class="bi bi-stars"></i>
+                    <span id="surpriseCounterText">0 de 3</span>
                 </div>
 
-                <div class="small-divider"></div>
+                <!-- Sorpresas -->
+                <div class="surprises-grid">
 
-                <p class="signature">
-                    Gracias por formar parte de esta historia. ♥
-                </p>
+                    <!-- SOBRE -->
+                    <article class="surprise-item" data-surprise="letter">
+
+                        <button class="surprise-trigger"
+                                type="button"
+                                data-surprise-trigger="letter"
+                                aria-expanded="false">
+
+                            <span class="surprise-number">01</span>
+
+                            <span class="surprise-illustration letter-illustration">
+                                <i class="bi bi-envelope-heart"></i>
+                                <span class="illustration-sparkle">✦</span>
+                            </span>
+
+                            <span class="surprise-name">Unas palabras</span>
+
+                            <span class="surprise-hint">
+                                Hay algo que quiero decirte
+                            </span>
+
+                            <span class="surprise-open-label">
+                                Abrir sobre <i class="bi bi-arrow-up-right"></i>
+                            </span>
+
+                        </button>
+
+                        <div class="surprise-reveal" id="reveal-letter" hidden>
+                            <div class="reveal-inner">
+                                <i class="bi bi-heart-fill reveal-icon"></i>
+
+                                <p class="reveal-eyebrow">UN RECUERDO ESPECIAL</p>
+
+                                <p class="reveal-message">
+                                    Aquella cita en el bar ya tiene un huequito
+                                    en esta pequeña historia. Y me gusta pensar
+                                    que todavía nos quedan muchos momentos
+                                    así de bonitos por compartir.
+                                </p>
+
+                                <span class="reveal-decoration">Y ese fue el principio de todo ♥</span>
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <!-- CAJITA -->
+                    <article class="surprise-item" data-surprise="wish">
+
+                        <button class="surprise-trigger"
+                                type="button"
+                                data-surprise-trigger="wish"
+                                aria-expanded="false">
+
+                            <span class="surprise-number">02</span>
+
+                            <span class="surprise-illustration gift-illustration">
+                                <i class="bi bi-gift"></i>
+                                <span class="illustration-sparkle">✦</span>
+                            </span>
+
+                            <span class="surprise-name">Un deseo</span>
+
+                            <span class="surprise-hint">
+                                Algo que me gustaría
+                            </span>
+
+                            <span class="surprise-open-label">
+                                Abrir regalo <i class="bi bi-arrow-up-right"></i>
+                            </span>
+
+                        </button>
+
+                        <div class="surprise-reveal" id="reveal-wish" hidden>
+                            <div class="reveal-inner">
+                                <i class="bi bi-stars reveal-icon"></i>
+
+                                <p class="reveal-eyebrow">UN DESEO PARA NOSOTROS</p>
+
+                                <p class="reveal-message">
+                                    Ojalá nos esperen muchas tardes de cine,
+                                    conversaciones que se alarguen sin darnos cuenta
+                                    y paseos en los que el tiempo pase demasiado rápido.
+                                </p>
+
+                                <span class="reveal-decoration">Que nunca falten las ganas ♥</span>
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <!-- ESTRELLA -->
+                    <article class="surprise-item" data-surprise="star">
+
+                        <button class="surprise-trigger"
+                                type="button"
+                                data-surprise-trigger="star"
+                                aria-expanded="false">
+
+                            <span class="surprise-number">03</span>
+
+                            <span class="surprise-illustration star-illustration">
+                                <i class="bi bi-stars"></i>
+                                <span class="illustration-sparkle">✦</span>
+                            </span>
+
+                            <span class="surprise-name">Una última cosa</span>
+
+                            <span class="surprise-hint">
+                                Esta es un poquito diferente
+                            </span>
+
+                            <span class="surprise-open-label">
+                                Descubrir <i class="bi bi-arrow-up-right"></i>
+                            </span>
+
+                        </button>
+
+                        <div class="surprise-reveal" id="reveal-star" hidden>
+                            <div class="reveal-inner">
+                                <i class="bi bi-flower1 reveal-icon"></i>
+
+                                <p class="reveal-eyebrow">UNA ÚLTIMA COSITA</p>
+
+                                <p class="reveal-message">
+                                    Y cuando llegue la Navidad, espero que podamos
+                                    guardar también ese recuerdo de las luces,
+                                    las sonrisas y ese tipo de momentos tan únicos
+                                    que a tu lado son más especiales.
+                                </p>
+
+                                <span class="reveal-decoration">Me hace ilusión lo que queda por vivir ♥</span>
+                            </div>
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- CIERRE -->
+                <div class="surprises-finale" id="surprisesFinale" aria-live="polite">
+
+                    <div class="finale-heart">
+                        <i class="bi bi-heart-fill"></i>
+                    </div>
+
+                    <p class="eyebrow">LAS HAS DESCUBIERTO TODAS</p>
+
+                    <h3>
+                        Y esto solo es
+                        <em>un comienzo.</em>
+                    </h3>
+
+                    <p class="finale-message">
+                        Gracias por llegar hasta aquí.
+                        Espero que esta pequeña sorpresa
+                        te haya sacado una sonrisa.
+                    </p>
+
+                    <div class="finale-divider">
+                        <span></span>
+                        <i class="bi bi-flower1"></i>
+                        <span></span>
+                    </div>
+
+                    <p class="signature">
+                        Hecho especialmente para ti. ♥
+                    </p>
+
+                </div>
 
             </div>
 
@@ -263,6 +441,7 @@
     <!-- JavaScript -->
     <script src="assets/js/navigation.js"></script>
     <script src="assets/js/app.js"></script>
+    <script src="assets/js/surprises.js"></script>
 
 </body>
 </html>
