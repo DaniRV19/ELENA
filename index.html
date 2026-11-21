@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="assets/css/animations.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
     <link rel="stylesheet" href="assets/css/surprises.css">
+    <link rel="stylesheet" href="assets/css/question.css">
 
     <style>
         .decorative-heart {
@@ -61,7 +62,7 @@
         <div class="progress-track">
             <div class="progress-fill" id="progressFill"></div>
         </div>
-        <span id="progressText">01 / 04</span>
+        <span id="progressText">01 / 05</span>
     </div>
 
     <!-- Contenido principal -->
@@ -376,7 +377,7 @@
                 </div>
 
 
-                <!-- CIERRE -->
+                <!-- CIERRE DE LAS SORPRESAS -->
                 <div class="surprises-finale" id="surprisesFinale" aria-live="polite">
 
                     <div class="finale-heart">
@@ -406,6 +407,184 @@
                         Hecho especialmente para ti. ♥
                     </p>
 
+                    <!-- Este botón aparece al descubrir las tres sorpresas -->
+                    <button class="primary-button" id="goToQuestion" data-next hidden>
+                        Continuar
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+            PANTALLA 5 · LA PREGUNTA FINAL
+        ===================================================== -->
+
+        <section class="story-screen question-screen" data-screen="4">
+
+            <!-- FONDO -->
+            <div class="question-background" aria-hidden="true">
+                <div class="question-glow"></div>
+                <div class="question-particles" id="questionParticles"></div>
+            </div>
+
+            <!-- CONTENIDO -->
+            <div class="question-content">
+
+                <!-- INTRODUCCIÓN -->
+                <div class="question-intro" id="questionIntro">
+
+                    <span class="question-eyebrow">
+                        UN ÚLTIMO CAPÍTULO
+                    </span>
+
+                    <div class="question-heart">
+                        <i class="bi bi-heart-fill"></i>
+                    </div>
+
+                    <div class="question-text-container">
+
+                        <p class="question-paragraph">
+                            De todas las personas que podría haber encontrado,
+                            qué suerte la mía de haberte encontrado a ti.
+                        </p>
+
+                        <p class="question-paragraph">
+                            No sé cómo serán los días que vienen, ni todo lo
+                            que nos queda por vivir, pero sí sé con quién
+                            me gustaría descubrirlo.
+                        </p>
+
+                        <p class="question-paragraph">
+                            Me encanta lo que estamos construyendo, y si algo
+                            tengo claro es que quiero seguir sumando momentos
+                            contigo, seguir conociéndote y seguir eligiéndote.
+                        </p>
+
+                        <p class="question-paragraph">
+                            Así que, si me dejaras, me gustaría que el siguiente
+                            capítulo de esta historia lo escribiéramos juntos.
+                        </p>
+
+                    </div>
+
+                    <!-- PREGUNTA -->
+                    <div class="question-final">
+
+                        <span class="question-final-label">
+                            Y ahora...
+                        </span>
+
+                        <h2>
+                            ¿Me dejas elegirte hoy, mañana y todos los días
+                            que nos queden por compartir?
+                        </h2>
+
+                        <span class="question-final-heart">♥</span>
+
+                    </div>
+
+                    <!-- BOTÓN -->
+                    <button
+                        class="question-answer-button"
+                        id="questionAnswerButton"
+                        type="button"
+                    >
+                        Mi respuesta
+                        <i class="bi bi-arrow-down"></i>
+                    </button>
+
+                </div>
+
+
+                <!-- RESPUESTAS -->
+                <div
+                    class="question-answers"
+                    id="questionAnswers"
+                    hidden
+                >
+
+                    <span class="answers-label">
+                        ELENA, ESTA HISTORIA...
+                    </span>
+
+                    <button
+                        class="answer-option"
+                        type="button"
+                        data-answer="yes"
+                    >
+                        <span class="answer-icon">♥</span>
+
+                        <span class="answer-text">
+                            Sí, quiero ❤️
+                        </span>
+
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                    <button
+                        class="answer-option"
+                        type="button"
+                        data-answer="yes"
+                    >
+                        <span class="answer-icon">✨</span>
+
+                        <span class="answer-text">
+                            Vamos a escribirla juntos
+                        </span>
+
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                    <button
+                        class="answer-option answer-option-soft"
+                        type="button"
+                        data-answer="talk"
+                    >
+                        <span class="answer-icon">🫶</span>
+
+                        <span class="answer-text">
+                            Quiero hablarlo contigo
+                        </span>
+
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                </div>
+
+
+                <!-- RESULTADO -->
+                <div
+                    class="question-result"
+                    id="questionResult"
+                    hidden
+                >
+
+                    <div class="result-content">
+
+                        <div class="result-icon">
+                            <i class="bi bi-heart-fill"></i>
+                        </div>
+
+                        <h2 id="resultTitle"></h2>
+
+                        <p id="resultMessage"></p>
+
+                        <div class="result-divider">
+                            <span>♥</span>
+                        </div>
+
+                        <p class="result-last-message">
+                            Y esto... solo es el principio.
+                        </p>
+
+                    </div>
+
                 </div>
 
             </div>
@@ -415,7 +594,7 @@
     </main>
 
 
-    <!-- Navegación inferior -->
+    <!-- NAVEGACIÓN INFERIOR -->
     <footer class="story-footer">
 
         <button class="back-button" id="backButton" disabled>
@@ -425,6 +604,7 @@
 
         <div class="step-indicators" id="stepIndicators">
             <span class="step active"></span>
+            <span class="step"></span>
             <span class="step"></span>
             <span class="step"></span>
             <span class="step"></span>
@@ -442,6 +622,7 @@
     <script src="assets/js/navigation.js"></script>
     <script src="assets/js/app.js"></script>
     <script src="assets/js/surprises.js"></script>
+    <script src="assets/js/question.js"></script>
 
 </body>
 </html>

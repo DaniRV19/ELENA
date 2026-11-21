@@ -8,6 +8,7 @@
    - Efectos visuales diferentes.
    - Contador de descubrimientos.
    - Cierre especial.
+   - Acceso a la pregunta final al descubrirlas todas.
 ========================================================= */
 
 (() => {
@@ -18,8 +19,10 @@
     const counterFill = document.getElementById("surpriseCounterFill");
     const counterText = document.getElementById("surpriseCounterText");
     const finale = document.getElementById("surprisesFinale");
+    const questionButton = document.getElementById("goToQuestion");
 
     if (!items.length || !counterFill || !counterText || !finale) {
+        console.warn("ELENA: faltan elementos del módulo de sorpresas.");
         return;
     }
 
@@ -83,6 +86,23 @@
         }, 1200);
     }
 
+    function showFinale() {
+        if (finale.classList.contains("is-visible")) return;
+
+        finale.classList.add("is-visible");
+
+        if (questionButton) {
+            questionButton.hidden = false;
+        }
+
+        finale.scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "auto"
+                : "smooth",
+            block: "center"
+        });
+    }
+
     function updateCounter() {
         const total = items.length;
         const opened = discovered.size;
@@ -93,19 +113,6 @@
         if (opened === total) {
             showFinale();
         }
-    }
-
-    function showFinale() {
-        if (finale.classList.contains("is-visible")) return;
-
-        finale.classList.add("is-visible");
-
-        finale.scrollIntoView({
-            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-                ? "auto"
-                : "smooth",
-            block: "center"
-        });
     }
 
     function openSurprise(item) {
@@ -145,6 +152,11 @@
             openSurprise(item);
         });
     });
+
+    // El botón solo aparece cuando se han descubierto todas.
+    if (questionButton) {
+        questionButton.hidden = true;
+    }
 
     updateCounter();
 
