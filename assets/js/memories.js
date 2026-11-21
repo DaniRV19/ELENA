@@ -23,7 +23,7 @@
             status: "upcoming",
             description: "Una película, palomitas y buena compañía.",
             detail: "Todavía tenemos que vivir esta tarde. Lo importante será compartirla contigo.",
-            image: "",
+            image: "assets/images/FotoCine.jpeg",
             caption: "Nuestra próxima aventura",
             color: "pink",
             number: "01"
