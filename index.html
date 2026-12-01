@@ -68,7 +68,10 @@
     <!-- Contenido principal -->
     <main class="story-container">
 
-        <!-- PANTALLA 1: BIENVENIDA -->
+        <!-- =====================================================
+             PANTALLA 1: BIENVENIDA
+        ====================================================== -->
+
         <section class="story-screen active" data-screen="0">
 
             <div class="welcome-content">
@@ -105,10 +108,14 @@
                 <p class="bottom-note">Hecho con mucho cariño ♥</p>
 
             </div>
+
         </section>
 
 
-        <!-- PANTALLA 2: INTRODUCCIÓN -->
+        <!-- =====================================================
+             PANTALLA 2: INTRODUCCIÓN
+        ====================================================== -->
+
         <section class="story-screen" data-screen="1">
 
             <div class="content-card intro-card">
@@ -147,55 +154,35 @@
                 </button>
 
             </div>
+
         </section>
 
 
-        <!-- PANTALLA 3: RECUERDOS -->
+        <!-- =====================================================
+             PANTALLA 3: ÁLBUM DE RECUERDOS
+
+             IMPORTANTE:
+             memories.js genera automáticamente el contenido
+             dentro de .memory-placeholder.
+
+             No añadir tarjetas manualmente aquí.
+        ====================================================== -->
+
         <section class="story-screen" data-screen="2">
 
             <div class="section-content">
 
-                <p class="eyebrow">PEQUEÑOS GRANDES MOMENTOS</p>
-
-                <h2 class="section-title">
-                    Una historia llena de
-                    <em>recuerdos.</em>
-                </h2>
-
-                <p class="body-text">
-                    Hay momentos que merecen quedarse para siempre.
-                    Y quiero que este sea un lugar para guardarlos.
-                </p>
-
-                <div class="memory-placeholder">
-
-                    <div class="polaroid">
-                        <div class="polaroid-photo">
-                            <i class="bi bi-camera"></i>
-                            <span>Nuestra primera foto</span>
-                        </div>
-
-                        <p>Un recuerdo que todavía está por llegar...</p>
-                    </div>
-
-                    <div class="memory-decoration">♥</div>
-
-                </div>
-
-                <p class="muted-note">
-                    Este álbum irá creciendo con cada nuevo momento.
-                </p>
-
-                <button class="primary-button" data-next>
-                    Seguir descubriendo
-                    <i class="bi bi-arrow-right"></i>
-                </button>
+                <div class="memory-placeholder" id="memoryPlaceholder"></div>
 
             </div>
+
         </section>
 
 
-        <!-- PANTALLA 4: SORPRESAS -->
+        <!-- =====================================================
+             PANTALLA 4: SORPRESAS
+        ====================================================== -->
+
         <section class="story-screen" data-screen="3">
 
             <div class="surprises-content">
@@ -221,21 +208,30 @@
 
                 </div>
 
+
                 <!-- Indicador de descubrimientos -->
+
                 <div class="surprise-counter">
-                    <span class="surprise-counter-label">SORPRESAS DESCUBIERTAS</span>
+
+                    <span class="surprise-counter-label">
+                        SORPRESAS DESCUBIERTAS
+                    </span>
 
                     <div class="surprise-counter-track">
                         <div class="surprise-counter-fill" id="surpriseCounterFill"></div>
                     </div>
 
                     <span id="surpriseCounterText">0 de 3</span>
+
                 </div>
 
+
                 <!-- Sorpresas -->
+
                 <div class="surprises-grid">
 
                     <!-- SOBRE -->
+
                     <article class="surprise-item" data-surprise="letter">
 
                         <button class="surprise-trigger"
@@ -257,16 +253,21 @@
                             </span>
 
                             <span class="surprise-open-label">
-                                Abrir sobre <i class="bi bi-arrow-up-right"></i>
+                                Abrir sobre
+                                <i class="bi bi-arrow-up-right"></i>
                             </span>
 
                         </button>
 
                         <div class="surprise-reveal" id="reveal-letter" hidden>
+
                             <div class="reveal-inner">
+
                                 <i class="bi bi-heart-fill reveal-icon"></i>
 
-                                <p class="reveal-eyebrow">UN RECUERDO ESPECIAL</p>
+                                <p class="reveal-eyebrow">
+                                    UN RECUERDO ESPECIAL
+                                </p>
 
                                 <p class="reveal-message">
                                     Aquella cita en el bar ya tiene un huequito
@@ -275,14 +276,19 @@
                                     así de bonitos por compartir.
                                 </p>
 
-                                <span class="reveal-decoration">Y ese fue el principio de todo ♥</span>
+                                <span class="reveal-decoration">
+                                    Y ese fue el principio de todo ♥
+                                </span>
+
                             </div>
+
                         </div>
 
                     </article>
 
 
                     <!-- CAJITA -->
+
                     <article class="surprise-item" data-surprise="wish">
 
                         <button class="surprise-trigger"
@@ -304,16 +310,21 @@
                             </span>
 
                             <span class="surprise-open-label">
-                                Abrir regalo <i class="bi bi-arrow-up-right"></i>
+                                Abrir regalo
+                                <i class="bi bi-arrow-up-right"></i>
                             </span>
 
                         </button>
 
                         <div class="surprise-reveal" id="reveal-wish" hidden>
+
                             <div class="reveal-inner">
+
                                 <i class="bi bi-stars reveal-icon"></i>
 
-                                <p class="reveal-eyebrow">UN DESEO PARA NOSOTROS</p>
+                                <p class="reveal-eyebrow">
+                                    UN DESEO PARA NOSOTROS
+                                </p>
 
                                 <p class="reveal-message">
                                     Ojalá nos esperen muchas tardes de cine,
@@ -321,14 +332,19 @@
                                     y paseos en los que el tiempo pase demasiado rápido.
                                 </p>
 
-                                <span class="reveal-decoration">Que nunca falten las ganas ♥</span>
+                                <span class="reveal-decoration">
+                                    Que nunca falten las ganas ♥
+                                </span>
+
                             </div>
+
                         </div>
 
                     </article>
 
 
                     <!-- ESTRELLA -->
+
                     <article class="surprise-item" data-surprise="star">
 
                         <button class="surprise-trigger"
@@ -350,16 +366,21 @@
                             </span>
 
                             <span class="surprise-open-label">
-                                Descubrir <i class="bi bi-arrow-up-right"></i>
+                                Descubrir
+                                <i class="bi bi-arrow-up-right"></i>
                             </span>
 
                         </button>
 
                         <div class="surprise-reveal" id="reveal-star" hidden>
+
                             <div class="reveal-inner">
+
                                 <i class="bi bi-flower1 reveal-icon"></i>
 
-                                <p class="reveal-eyebrow">UNA ÚLTIMA COSITA</p>
+                                <p class="reveal-eyebrow">
+                                    UNA ÚLTIMA COSITA
+                                </p>
 
                                 <p class="reveal-message">
                                     Y cuando llegue la Navidad, espero que podamos
@@ -368,8 +389,12 @@
                                     que a tu lado son más especiales.
                                 </p>
 
-                                <span class="reveal-decoration">Me hace ilusión lo que queda por vivir ♥</span>
+                                <span class="reveal-decoration">
+                                    Me hace ilusión lo que queda por vivir ♥
+                                </span>
+
                             </div>
+
                         </div>
 
                     </article>
@@ -378,6 +403,7 @@
 
 
                 <!-- CIERRE DE LAS SORPRESAS -->
+
                 <div class="surprises-finale" id="surprisesFinale" aria-live="polite">
 
                     <div class="finale-heart">
@@ -407,7 +433,8 @@
                         Hecho especialmente para ti. ♥
                     </p>
 
-                    <!-- Este botón aparece al descubrir las tres sorpresas -->
+                    <!-- Aparece al descubrir las tres sorpresas -->
+
                     <button class="primary-button" id="goToQuestion" data-next hidden>
                         Continuar
                         <i class="bi bi-arrow-right"></i>
@@ -420,23 +447,26 @@
         </section>
 
 
-
         <!-- =====================================================
-            PANTALLA 5 · LA PREGUNTA FINAL
-        ===================================================== -->
+             PANTALLA 5: LA PREGUNTA FINAL
+        ====================================================== -->
 
         <section class="story-screen question-screen" data-screen="4">
 
-            <!-- FONDO -->
+            <!-- Fondo -->
+
             <div class="question-background" aria-hidden="true">
                 <div class="question-glow"></div>
                 <div class="question-particles" id="questionParticles"></div>
             </div>
 
-            <!-- CONTENIDO -->
+
+            <!-- Contenido -->
+
             <div class="question-content">
 
-                <!-- INTRODUCCIÓN -->
+                <!-- Introducción -->
+
                 <div class="question-intro" id="questionIntro">
 
                     <span class="question-eyebrow">
@@ -473,7 +503,9 @@
 
                     </div>
 
-                    <!-- PREGUNTA -->
+
+                    <!-- Pregunta -->
+
                     <div class="question-final">
 
                         <span class="question-final-label">
@@ -489,7 +521,9 @@
 
                     </div>
 
-                    <!-- BOTÓN -->
+
+                    <!-- Botón -->
+
                     <button
                         class="question-answer-button"
                         id="questionAnswerButton"
@@ -502,7 +536,8 @@
                 </div>
 
 
-                <!-- RESPUESTAS -->
+                <!-- Respuestas -->
+
                 <div
                     class="question-answers"
                     id="questionAnswers"
@@ -558,7 +593,8 @@
                 </div>
 
 
-                <!-- RESULTADO -->
+                <!-- Resultado -->
+
                 <div
                     class="question-result"
                     id="questionResult"
@@ -594,7 +630,10 @@
     </main>
 
 
-    <!-- NAVEGACIÓN INFERIOR -->
+    <!-- =====================================================
+         NAVEGACIÓN INFERIOR
+    ====================================================== -->
+
     <footer class="story-footer">
 
         <button class="back-button" id="backButton" disabled>
@@ -615,13 +654,24 @@
     </footer>
 
 
+    <!-- =====================================================
+         SCRIPTS
+    ====================================================== -->
+
     <!-- Bootstrap -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- JavaScript -->
+    <!-- Álbum de recuerdos -->
+    <script src="assets/js/memories.js"></script>
+
+    <!-- Navegación y funcionamiento general -->
     <script src="assets/js/navigation.js"></script>
     <script src="assets/js/app.js"></script>
+
+    <!-- Sorpresas -->
     <script src="assets/js/surprises.js"></script>
+
+    <!-- Pregunta final -->
     <script src="assets/js/question.js"></script>
 
 </body>

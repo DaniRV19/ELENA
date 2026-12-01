@@ -1,4 +1,3 @@
-
 /* =========================================================
    ELENA · ÁLBUM DE RECUERDOS
    Archivo: assets/js/memories.js
@@ -7,13 +6,21 @@
    - Composición editorial asimétrica.
    - Tarjetas ilustradas e interactivas.
    - Fichas individuales con diseño premium.
+   - Recuerdos pasados y futuros.
    - Preparado para incorporar fotografías reales.
 ========================================================= */
 
 (() => {
     "use strict";
 
+    // =====================================================
+    // 1. DATOS DE LOS RECUERDOS
+    // =====================================================
+
     const memories = [
+        // -------------------------------------------------
+        // RECUERDO 01 · CINE
+        // -------------------------------------------------
         {
             id: 1,
             title: "Una tarde de cine",
@@ -28,6 +35,10 @@
             color: "pink",
             number: "01"
         },
+
+        // -------------------------------------------------
+        // RECUERDO 02 · BAR
+        // -------------------------------------------------
         {
             id: 2,
             title: "Una quedada en el bar",
@@ -42,21 +53,66 @@
             color: "cream",
             number: "02"
         },
+
+        // -------------------------------------------------
+        // RECUERDO 03 · BETIS EN LA CARTUJA
+        // -------------------------------------------------
         {
             id: 3,
-            title: "El alumbrado de Navidad",
-            category: "Una noche especial",
-            icon: "bi-stars",
+            title: "Una tarde en La Cartuja",
+            category: "Compartiendo pasiones",
+            icon: "bi-trophy",
             date: "",
-            status: "upcoming",
-            description: "Luces, paseos y una noche especial.",
-            detail: "Una noche para pasear, disfrutar de las luces y crear un recuerdo bonito.",
-            image: "",
-            caption: "Una Navidad diferente",
-            color: "rose",
+            status: "completed",
+            description: "Viendo al Betis en La Cartuja, disfrutando juntos de una tarde especial.",
+            detail: "Compartir contigo una tarde de Betis en La Cartuja fue mucho más que ver un partido. Fue sumar otro momento bonito a nuestra historia, de esos que se disfrutan todavía más cuando estás con la persona adecuada.",
+            image: "assets/images/FotoBetis.jpeg",
+            caption: "Una pasión compartida",
+            color: "cream",
             number: "03"
+        },
+
+        // -------------------------------------------------
+        // RECUERDO 04 · GUADALQUIVIR
+        // -------------------------------------------------
+        {
+            id: 4,
+            title: "A orillas del Guadalquivir",
+            category: "Un momento inolvidable",
+            icon: "bi-water",
+            date: "",
+            status: "completed",
+            description: "El lugar donde me atreví a preguntarte si querías salir conmigo.",
+            detail: "A la orilla del Guadalquivir vivimos uno de esos momentos que se quedan guardados para siempre. Allí te pregunté si querías salir conmigo y, desde entonces, ese rincón de Sevilla tiene un significado todavía más especial para mí. Porque hay lugares que dejan de ser simples lugares cuando se convierten en parte de nuestra historia.",
+            image: "assets/images/FotoRio.jpeg",
+            caption: "Donde comenzó algo bonito",
+            color: "rose",
+            number: "04"
+        },
+
+        // -------------------------------------------------
+        // RECUERDO 05 · LUCES DE SEVILLA Y LA ROSA
+        // -------------------------------------------------
+        {
+            id: 5,
+            title: "Las luces de Sevilla",
+            category: "Una noche para recordar",
+            icon: "bi-flower1",
+            date: "",
+            status: "completed",
+            description: "Un paseo por el centro después de regalarte una rosa.",
+            detail: "Después de regalarte una rosa, paseamos por el centro de Sevilla disfrutando de sus luces. Puede que para los demás fuera una noche más, pero para mí fue uno de esos momentos sencillos que se convierten en especiales porque los comparto contigo. Una rosa, las calles iluminadas y, sobre todo, tú. Sin duda, otro recuerdo que guardaré con muchísimo cariño.",
+            image: "assets/images/FotoLuces.png",
+            caption: "Una rosa, luces y tú",
+            color: "pink",
+            number: "05"
         }
     ];
+
+
+    // =====================================================
+    // 2. ELEMENTOS PRINCIPALES
+    // =====================================================
 
     const memoryScreen = document.querySelector('[data-screen="2"]');
 
@@ -66,14 +122,21 @@
 
     if (!memoryContainer) return;
 
-    // -----------------------------------------------------
-    // ESTILOS
-    // -----------------------------------------------------
+    // Evita que el módulo se inicialice dos veces si el script
+    // aparece duplicado accidentalmente en el HTML.
+    if (window.__ELENA_MEMORIES_INITIALIZED__) return;
+    window.__ELENA_MEMORIES_INITIALIZED__ = true;
+
+
+    // =====================================================
+    // 3. ESTILOS DEL ÁLBUM
+    // =====================================================
 
     const style = document.createElement("style");
     style.id = "elenaMemoriesStyles";
 
     style.textContent = `
+
         /* CONTENEDOR GENERAL */
 
         .memory-experience {
@@ -89,11 +152,13 @@
                 opacity: 0;
                 transform: translateY(18px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
+
 
         /* CABECERA */
 
@@ -156,7 +221,8 @@
             opacity: .8;
         }
 
-        /* PEQUEÑA INTRODUCCIÓN */
+
+        /* SEPARADOR */
 
         .memory-section-label {
             display: flex;
@@ -177,15 +243,18 @@
             background: #eadce0;
         }
 
+
         /* GALERÍA */
 
         .memory-gallery {
             display: grid;
             grid-template-columns: 1.12fr .88fr;
             grid-template-rows: repeat(2, minmax(225px, 1fr));
+            grid-auto-rows: minmax(225px, auto);
             gap: 17px;
             width: 100%;
         }
+
 
         /* TARJETAS */
 
@@ -205,10 +274,12 @@
             text-align: left;
             cursor: pointer;
             box-shadow: 0 8px 25px rgba(75, 23, 43, .045);
+
             transition:
                 transform .4s cubic-bezier(.2,.8,.2,1),
                 box-shadow .4s ease,
                 border-color .3s ease;
+
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -227,6 +298,7 @@
             outline-offset: 5px;
         }
 
+
         /* ZONA VISUAL */
 
         .memory-card-visual {
@@ -242,11 +314,6 @@
 
         .memory-card:first-child .memory-card-visual {
             min-height: 330px;
-        }
-
-        .memory-card:nth-child(2) .memory-card-visual,
-        .memory-card:nth-child(3) .memory-card-visual {
-            min-height: 145px;
         }
 
         .memory-card-visual::before {
@@ -282,6 +349,7 @@
                 radial-gradient(circle at 85% 80%, rgba(111,49,73,.2), transparent 35%),
                 linear-gradient(140deg, #eedde5, #d5afc0 55%, #b77c95);
         }
+
 
         /* DECORACIÓN INTERIOR */
 
@@ -338,6 +406,9 @@
             transform: scale(1.08) rotate(-5deg);
         }
 
+
+        /* FOTOGRAFÍAS */
+
         .memory-card-visual img {
             position: absolute;
             inset: 0;
@@ -350,6 +421,9 @@
         .memory-card:hover .memory-card-visual img {
             transform: scale(1.055);
         }
+
+
+        /* ETIQUETA */
 
         .memory-photo-tag {
             position: absolute;
@@ -386,6 +460,7 @@
             font-style: italic;
             letter-spacing: 1px;
         }
+
 
         /* TEXTO DE LAS TARJETAS */
 
@@ -456,6 +531,7 @@
             background: #f8edf1;
         }
 
+
         /* PIE DEL ÁLBUM */
 
         .memory-footer {
@@ -475,6 +551,7 @@
             color: #c88ba2;
             font-size: 11px;
         }
+
 
         /* MODAL */
 
@@ -661,9 +738,11 @@
             font-size: 12px;
         }
 
+
         /* TABLET */
 
         @media (max-width: 760px) {
+
             .memory-experience {
                 margin-top: 25px;
             }
@@ -701,9 +780,11 @@
             }
         }
 
+
         /* MÓVIL */
 
         @media (max-width: 560px) {
+
             .memory-experience {
                 padding: 0 3px;
                 margin-top: 22px;
@@ -730,6 +811,7 @@
             .memory-gallery {
                 grid-template-columns: 1fr 1fr;
                 grid-template-rows: auto;
+                grid-auto-rows: auto;
                 gap: 11px;
             }
 
@@ -742,8 +824,7 @@
                 min-height: 225px;
             }
 
-            .memory-card:nth-child(2) .memory-card-visual,
-            .memory-card:nth-child(3) .memory-card-visual {
+            .memory-card:not(:first-child) .memory-card-visual {
                 min-height: 125px;
             }
 
@@ -871,7 +952,11 @@
             }
         }
 
+
+        /* MÓVILES PEQUEÑOS */
+
         @media (max-width: 360px) {
+
             .memory-gallery {
                 gap: 8px;
             }
@@ -889,9 +974,11 @@
             }
         }
 
+
         /* REDUCIR MOVIMIENTO */
 
         @media (prefers-reduced-motion: reduce) {
+
             .memory-experience,
             .memory-card,
             .memory-card-visual *,
@@ -905,47 +992,55 @@
 
     document.head.appendChild(style);
 
-    // -----------------------------------------------------
-    // CONSTRUCCIÓN DE LA GALERÍA
-    // -----------------------------------------------------
+
+    // =====================================================
+    // 4. CONSTRUCCIÓN DE LA GALERÍA
+    // =====================================================
 
     memoryContainer.innerHTML = `
+
         <section class="memory-experience">
 
             <header class="memory-heading">
+
                 <span class="memory-eyebrow">
                     Un pequeño rincón para nosotros
                 </span>
 
                 <h2>
-                    Cosas bonitas que<br>
-                    <span>nos quedan por vivir.</span>
+                    Una historia hecha de<br>
+                    <span>momentos especiales.</span>
                 </h2>
 
                 <p>
-                    Hay momentos que todavía no han ocurrido,
-                    pero que ya tienen un huequito reservado
-                    en esta historia.
+                    Algunos momentos ya forman parte de nosotros
+                    y otros todavía están por llegar. Todos merecen
+                    un huequito en esta pequeña historia.
                 </p>
 
                 <span class="memory-heading-decoration" aria-hidden="true">
                     ✧
                 </span>
+
             </header>
+
 
             <div class="memory-section-label">
                 Nuestro pequeño álbum
             </div>
 
+
             <div class="memory-gallery" id="memoryGallery">
 
                 ${memories.map(memory => `
+
                     <button
                         class="memory-card"
                         type="button"
                         data-memory-id="${memory.id}"
                         aria-label="Descubrir: ${memory.title}"
                     >
+
                         <div class="memory-card-visual ${memory.color}">
 
                             <span class="memory-card-number">
@@ -970,14 +1065,19 @@
 
                             <span class="memory-photo-tag">
                                 <i class="bi bi-camera"></i>
-                                UN RECUERDO POR CREAR
+                                ${memory.status === "completed"
+                                    ? "UN RECUERDO VIVIDO"
+                                    : "UN RECUERDO POR CREAR"
+                                }
                             </span>
 
                         </div>
 
+
                         <div class="memory-card-content">
 
                             <div class="memory-card-text">
+
                                 <span class="memory-card-category">
                                     ${memory.category}
                                 </span>
@@ -989,30 +1089,43 @@
                                 <p class="memory-card-caption">
                                     ${memory.caption}
                                 </p>
+
                             </div>
+
 
                             <span class="memory-card-arrow" aria-hidden="true">
                                 <i class="bi bi-arrow-up-right"></i>
                             </span>
 
                         </div>
+
                     </button>
+
                 `).join("")}
 
             </div>
 
+
             <footer class="memory-footer">
+
                 <i class="bi bi-heart-fill"></i>
-                <span>Lo mejor de esta historia aún está por llegar</span>
+
+                <span>
+                    Lo más bonito es todo lo que todavía nos queda por vivir
+                </span>
+
                 <i class="bi bi-heart-fill"></i>
+
             </footer>
 
         </section>
+
     `;
 
-    // -----------------------------------------------------
-    // MODAL DE RECUERDOS
-    // -----------------------------------------------------
+
+    // =====================================================
+    // 5. MODAL DE RECUERDOS
+    // =====================================================
 
     const overlay = document.createElement("div");
 
@@ -1020,6 +1133,7 @@
     overlay.id = "memoryModalOverlay";
 
     overlay.innerHTML = `
+
         <article
             class="memory-modal"
             role="dialog"
@@ -1036,10 +1150,12 @@
                 <i class="bi bi-x-lg"></i>
             </button>
 
+
             <div
                 class="memory-modal-image"
                 id="memoryModalImage"
             ></div>
+
 
             <div class="memory-modal-content">
 
@@ -1048,31 +1164,45 @@
                     id="memoryModalDate"
                 ></span>
 
+
                 <h3 id="memoryModalTitle"></h3>
+
 
                 <p
                     class="memory-modal-description"
                     id="memoryModalDescription"
                 ></p>
 
+
                 <div class="memory-modal-divider"></div>
+
 
                 <div
                     class="memory-modal-note"
                     id="memoryModalNote"
                 ></div>
 
+
                 <div class="memory-modal-bottom">
+
                     <i class="bi bi-heart-fill"></i>
+
                     <span>Un momento para recordar</span>
+
                 </div>
 
             </div>
 
         </article>
+
     `;
 
     document.body.appendChild(overlay);
+
+
+    // =====================================================
+    // 6. REFERENCIAS DEL MODAL
+    // =====================================================
 
     const modalImage = document.getElementById("memoryModalImage");
     const modalDate = document.getElementById("memoryModalDate");
@@ -1083,12 +1213,16 @@
 
     let previousFocus = null;
 
-    // -----------------------------------------------------
-    // ABRIR RECUERDO
-    // -----------------------------------------------------
+
+    // =====================================================
+    // 7. ABRIR RECUERDO
+    // =====================================================
 
     function openMemory(id) {
-        const memory = memories.find(item => item.id === Number(id));
+
+        const memory = memories.find(
+            item => item.id === Number(id)
+        );
 
         if (!memory) return;
 
@@ -1104,93 +1238,144 @@
                 ? "Un recuerdo que ya es nuestro"
                 : "Un momento que está por llegar";
 
+
         modalImage.className = `memory-modal-image ${memory.color}`;
 
+
         if (memory.image) {
+
             const image = document.createElement("img");
 
             image.src = memory.image;
             image.alt = memory.title;
 
             modalImage.replaceChildren(image);
+
         } else {
+
             const icon = document.createElement("i");
 
             icon.className = `bi ${memory.icon}`;
             icon.setAttribute("aria-hidden", "true");
 
             modalImage.replaceChildren(icon);
+
         }
 
+
         overlay.classList.add("open");
+
         document.body.style.overflow = "hidden";
 
         modalClose.focus();
+
     }
 
-    // -----------------------------------------------------
-    // CERRAR RECUERDO
-    // -----------------------------------------------------
+
+    // =====================================================
+    // 8. CERRAR RECUERDO
+    // =====================================================
 
     function closeMemory() {
+
         if (!overlay.classList.contains("open")) return;
 
         overlay.classList.remove("open");
+
         document.body.style.overflow = "";
 
-        if (previousFocus && typeof previousFocus.focus === "function") {
+        if (
+            previousFocus &&
+            document.contains(previousFocus) &&
+            typeof previousFocus.focus === "function"
+        ) {
             previousFocus.focus();
         }
+
     }
 
-    // -----------------------------------------------------
-    // EVENTOS
-    // -----------------------------------------------------
+
+    // =====================================================
+    // 9. EVENTOS
+    // =====================================================
+
+    // Abrir una tarjeta.
 
     memoryContainer.addEventListener("click", event => {
+
         const card = event.target.closest("[data-memory-id]");
 
         if (!card) return;
 
         openMemory(card.dataset.memoryId);
+
     });
 
-    modalClose.addEventListener("click", closeMemory);
+
+    // Cerrar desde la X o al pulsar fuera del cuadro.
+    // La delegación también detecta el clic cuando se pulsa
+    // directamente sobre el icono que hay dentro del botón.
 
     overlay.addEventListener("click", event => {
+
+        const closeButton = event.target.closest("#memoryModalClose");
+
+        if (closeButton) {
+            event.preventDefault();
+            event.stopPropagation();
+            closeMemory();
+            return;
+        }
+
         if (event.target === overlay) {
             closeMemory();
         }
+
     });
 
+
+    // Cerrar con Escape.
+
     document.addEventListener("keydown", event => {
+
         if (
             event.key === "Escape" &&
             overlay.classList.contains("open")
         ) {
             closeMemory();
         }
+
     });
 
-    // -----------------------------------------------------
-    // API PÚBLICA
-    // -----------------------------------------------------
+
+    // =====================================================
+    // 10. API PÚBLICA
+    // =====================================================
 
     window.ELENA_MEMORIES = {
+
         getAll() {
+
             return memories.map(memory => ({ ...memory }));
+
         },
 
+
         getById(id) {
+
             const memory = memories.find(
                 item => item.id === Number(id)
             );
 
             return memory ? { ...memory } : null;
+
         },
 
+
         open: openMemory,
+
         close: closeMemory
+
     };
 
 })();
