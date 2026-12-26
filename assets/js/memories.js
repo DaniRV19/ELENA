@@ -17,16 +17,13 @@
     // 1. DATOS DE LOS RECUERDOS
     // =====================================================
 
-    const memories = [
-        // -------------------------------------------------
-        // RECUERDO 01 · CINE
-        // -------------------------------------------------
+        const memories = [
         {
             id: 1,
             title: "Una tarde de cine",
             category: "Una tarde para nosotros",
             icon: "bi-film",
-            date: "",
+            date: "20/11/2026",
             status: "upcoming",
             description: "Una película, palomitas y buena compañía.",
             detail: "Todavía tenemos que vivir esta tarde. Lo importante será compartirla contigo.",
@@ -36,15 +33,12 @@
             number: "01"
         },
 
-        // -------------------------------------------------
-        // RECUERDO 02 · BAR
-        // -------------------------------------------------
         {
             id: 2,
             title: "Una quedada en el bar",
             category: "Pequeños momentos",
             icon: "bi-cup-hot",
-            date: "",
+            date: "13/11/2026",
             status: "upcoming",
             description: "Un rato juntos que espero que se alargue.",
             detail: "Porque a veces los mejores momentos no necesitan ningún plan extraordinario.",
@@ -54,15 +48,12 @@
             number: "02"
         },
 
-        // -------------------------------------------------
-        // RECUERDO 03 · BETIS EN LA CARTUJA
-        // -------------------------------------------------
         {
             id: 3,
             title: "Una tarde en La Cartuja",
             category: "Compartiendo pasiones",
             icon: "bi-trophy",
-            date: "",
+            date: "28/11/2026",
             status: "completed",
             description: "Viendo al Betis en La Cartuja, disfrutando juntos de una tarde especial.",
             detail: "Compartir contigo una tarde de Betis en La Cartuja fue mucho más que ver un partido. Fue sumar otro momento bonito a nuestra historia, de esos que se disfrutan todavía más cuando estás con la persona adecuada.",
@@ -72,15 +63,12 @@
             number: "03"
         },
 
-        // -------------------------------------------------
-        // RECUERDO 04 · GUADALQUIVIR
-        // -------------------------------------------------
         {
             id: 4,
             title: "A orillas del Guadalquivir",
             category: "Un momento inolvidable",
             icon: "bi-water",
-            date: "",
+            date: "28/11/2026",
             status: "completed",
             description: "El lugar donde me atreví a preguntarte si querías salir conmigo.",
             detail: "A la orilla del Guadalquivir vivimos uno de esos momentos que se quedan guardados para siempre. Allí te pregunté si querías salir conmigo y, desde entonces, ese rincón de Sevilla tiene un significado todavía más especial para mí. Porque hay lugares que dejan de ser simples lugares cuando se convierten en parte de nuestra historia.",
@@ -90,15 +78,12 @@
             number: "04"
         },
 
-        // -------------------------------------------------
-        // RECUERDO 05 · LUCES DE SEVILLA Y LA ROSA
-        // -------------------------------------------------
         {
             id: 5,
             title: "Las luces de Sevilla",
             category: "Una noche para recordar",
             icon: "bi-flower1",
-            date: "",
+            date: "28/11/2026",
             status: "completed",
             description: "Un paseo por el centro después de regalarte una rosa.",
             detail: "Después de regalarte una rosa, paseamos por el centro de Sevilla disfrutando de sus luces. Puede que para los demás fuera una noche más, pero para mí fue uno de esos momentos sencillos que se convierten en especiales porque los comparto contigo. Una rosa, las calles iluminadas y, sobre todo, tú. Sin duda, otro recuerdo que guardaré con muchísimo cariño.",
@@ -106,6 +91,51 @@
             caption: "Una rosa, luces y tú",
             color: "pink",
             number: "05"
+        },
+
+        {
+            id: 6,
+            title: "Paseo por Triana",
+            category: "Un paseo para nosotros",
+            icon: "bi-geo-alt",
+            date: "13/12/2026",
+            status: "completed",
+            description: "Un paseo por Triana, sin ninguna prisa.",
+            detail: "Qué bonito fue pasear contigo por las calles de Triana. Me quedo con ese ratito juntos y con lo bien que se siente caminar a tu lado.",
+            image: "assets/images/FotoPaseoTriana.jpeg",
+            caption: "Entre calles y miradas",
+            color: "rose",
+            number: "06"
+        },
+
+        {
+            id: 7,
+            title: "Patinaje sobre hielo",
+            category: "Una aventura diferente",
+            icon: "bi-snow",
+            date: "18/12/2026",
+            status: "completed",
+            description: "Una tarde sobre el hielo, con muchas risas.",
+            detail: "Me encantó compartir contigo una tarde patinando sobre hielo. De esos planes distintos que se quedan en la memoria por la persona con la que los vives.",
+            image: "assets/images/FotoPatinaje.jpg",
+            caption: "De tu mano sobre el hielo",
+            color: "cream",
+            number: "07"
+        },
+
+        {
+            id: 8,
+            title: "Día en el campo",
+            category: "Una escapada juntos",
+            icon: "bi-tree",
+            date: "20/12/2026",
+            status: "completed",
+            description: "Un día de naturaleza y tranquilidad juntos.",
+            detail: "Me encantó pasar el día contigo en el campo, lejos del ruido y de las prisas. A veces los planes más sencillos son los que más me gusta recordar.",
+            image: "assets/images/FotoCampo.jpeg",
+            caption: "Un día lejos de las prisas",
+            color: "pink",
+            number: "08"
         }
     ];
 
